@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brew & Bloom Café | Signature Drinks in [Your City]</title>
+<meta name="description" content="Handcrafted coffee, iced drinks, smoothies and signature specials. Visit Brew & Bloom Café.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0b09; --card:#1a1411; --cream:#f5ebe0; --accent:#d9a066; --accent2:#c0623b;
+  --glass:rgba(255,255,255,.08); --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92%);margin:auto}
+section{padding:100px 0}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:50;padding:16px 0;
+  backdrop-filter:blur(14px);background:rgba(14,11,9,.55);border-bottom:1px solid var(--glass)}
+.nav-in{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--accent)}
+.menu{display:flex;gap:28px;list-style:none;font-size:.95rem}
+.menu a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:0;color:var(--cream);font-size:1.8rem;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;
+  justify-content:center;text-align:center;overflow:hidden;padding:0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(14,11,9,.55),rgba(14,11,9,.85))}
+.hero h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.05;margin-bottom:20px}
+.hero h1 span{color:var(--accent)}
+.hero p{max-width:620px;margin:0 auto 34px;font-weight:300;font-size:1.15rem;opacity:.9}
+.btn{display:inline-block;padding:14px 34px;border-radius:50px;font-weight:600;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a0f08;
+  transition:.3s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(217,160,102,.35)}
+.btn.ghost{background:transparent;border:1px solid var(--cream);color:var(--cream);margin-left:12px}
+
+/* HEADINGS */
+.tag{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+.sec-title{font-size:clamp(2rem,4vw,3rem);margin:8px 0 50px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-item{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:4/5;background:var(--card)}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.g-item:hover img{transform:scale(1.1)}
+.g-item span{position:absolute;bottom:0;left:0;right:0;padding:22px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Playfair Display',serif;font-size:1.3rem}
+
+/* MENU */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.m-card{background:var(--glass);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);
+  padding:28px;backdrop-filter:blur(10px);transition:.3s}
+.m-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.m-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.m-row:last-child{border:0}
+.price{color:var(--accent);font-weight:600;white-space:nowrap}
+.m-card h3{margin-bottom:12px;color:var(--accent)}
+.small{font-size:.85rem;opacity:.65}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about img{border-radius:var(--radius);aspect-ratio:1;object-fit:cover}
+.stats{display:flex;gap:40px;margin-top:30px}
+.stats b{display:block;font-size:2rem;color:var(--accent);font-family:'Playfair Display',serif}
+
+/* INFO */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.box{background:var(--card);padding:34px;border-radius:var(--radius)}
+iframe{width:100%;height:100%;min-height:300px;border:0;border-radius:var(--radius);filter:grayscale(.4) contrast(1.1)}
+.hours li{list-style:none;display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+
+form{display:grid;gap:14px;margin-top:16px}
+input,textarea{padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.05);color:var(--cream);font:inherit}
+
+footer{padding:40px 0;text-align:center;border-top:1px solid var(--glass);opacity:.7;font-size:.9rem}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+
+/* WHATSAPP */
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#25d366;color:#fff;
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.4)}
+
+@media(max-width:850px){
+  .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);
+    padding:20px 5%;display:none}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .gallery{grid-template-columns:1fr 1fr}
+  .about,.info{grid-template-columns:1fr}
+  .btn.ghost{margin:12px 0 0}
+}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-in">
+    <a href="#home" class="logo">Brew &amp; Bloom</a>
+    <ul class="menu" id="menu">
+      <li><a href="#drinks">Drinks</a></li>
+      <li><a href="#menu-sec">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO WITH MUTED VIDEO -->
+<header class="hero" id="home">
+  <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <p class="tag">Craft Coffee · Iced Drinks · Fresh Blends</p>
+    <h1>Sip Something <span>Unforgettable</span></h1>
+    <p>Hand-crafted drinks made from freshly roasted beans, real fruit, and a lot of love.</p>
+    <a href="#drinks" class="btn">Explore Our Drinks</a>
+    <a href="#visit" class="btn ghost">Find Us</a>
+  </div>
+</header>
+
+<!-- DRINKS GALLERY -->
+<section id="drinks">
+  <div class="container">
+    <p class="tag reveal">Signature Collection</p>
+    <h2 class="sec-title reveal">Drinks Worth a Photo</h2>
+    <div class="gallery">
+      <div class="g-item reveal"><img src="images/drink1.jpg" alt="Caramel iced latte" loading="lazy"><span>Caramel Iced Latte</span></div>
+      <div class="g-item reveal"><img src="images/drink2.jpg" alt="Mango passion smoothie" loading="lazy"><span>Mango Passion Smoothie</span></div>
+      <div class="g-item reveal"><img src="images/drink3.jpg" alt="Classic cappuccino" loading="lazy"><span>Classic Cappuccino</span></div>
+      <div class="g-item reveal"><img src="images/drink4.jpg" alt="Chocolate frappe" loading="lazy"><span>Double Chocolate Frappé</span></div>
+      <div class="g-item reveal"><img src="images/drink5.jpg" alt="Fresh juice" loading="lazy"><span>Fresh Fruit Cooler</span></div>
+      <div class="g-item reveal"><img src="images/drink6.jpg" alt="Spiced chai" loading="lazy"><span>Spiced Masala Chai</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu-sec" style="background:#120e0c">
+  <div class="container">
+    <p class="tag reveal">Our Menu</p>
+    <h2 class="sec-title reveal">Something for Every Mood</h2>
+    <div class="menu-grid">
+      <div class="m-card reveal">
+        <h3>Hot Coffee</h3>
+        <div class="m-row"><span>Espresso</span><span class="price">KES 200</span></div>
+        <div class="m-row"><span>Cappuccino</span><span class="price">KES 300</span></div>
+        <div class="m-row"><span>Café Latte</span><span class="price">KES 320</span></div>
+        <div class="m-row"><span>Mocha</span><span class="price">KES 350</span></div>
+      </div>
+      <div class="m-card reveal">
+        <h3>Iced &amp; Blended</h3>
+        <div class="m-row"><span>Caramel Iced Latte</span><span class="price">KES 380</span></div>
+        <div class="m-row"><span>Chocolate Frappé</span><span class="price">KES 420</span></div>
+        <div class="m-row"><span>Cold Brew</span><span class="price">KES 350</span></div>
+        <div class="m-row"><span>Iced Tea Lemon</span><span class="price">KES 280</span></div>
+      </div>
+      <div class="m-card reveal">
+        <h3>Fresh &amp; Healthy</h3>
+        <div class="m-row"><span>Mango Passion Smoothie</span><span class="price">KES 400</span></div>
+        <div class="m-row"><span>Fresh Fruit Juice</span><span class="price">KES 300</span></div>
+        <div class="m-row"><span>Green Detox</span><span class="price">KES 420</span></div>
+        <div class="m-row"><span>Spiced Chai</span><span class="price">KES 250</span></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:20px">Prices are examples. Replace them with your own.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about">
+    <img src="images/about.jpg" alt="Inside our café" loading="lazy" class="reveal">
+    <div class="reveal">
+      <p class="tag">Our Story</p>
+      <h2 class="sec-title" style="margin-bottom:20px">Made Fresh. Served With Soul.</h2>
+      <p>We started with one idea: every cup should feel special. We source quality beans and fresh local fruit, and we make every drink to order.</p>
+      <div class="stats">
+        <div><b>25+</b>Signature drinks</div>
+        <div><b>100%</b>Fresh ingredients</div>
+        <div><b>5★</b>Customer love</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" style="background:#120e0c">
+  <div class="container">
+    <p class="tag reveal">Visit Us</p>
+    <h2 class="sec-title reveal">Come Say Hello</h2>
+    <div class="info">
+      <div class="box reveal">
+        <h3 style="margin-bottom:14px">Opening Hours</h3>
+        <ul class="hours">
+          <li><span>Monday – Friday</span><span>7:00 AM – 9:00 PM</span></li>
+          <li><span>Saturday</span><span>8:00 AM – 10:00 PM</span></li>
+          <li><span>Sunday</span><span>9:00 AM – 8:00 PM</span></li>
+        </ul>
+        <p style="margin-top:18px">📍 [Street, Building, City]<br>📞 +254 700 000 000<br>✉️ hello@brewandbloom.com</p>
+      </div>
+      <div class="reveal">
+        <!-- Replace src with your Google Maps embed link -->
+        <iframe src="https://www.google.com/maps?q=Nairobi&output=embed" loading="lazy" title="Café location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container" style="max-width:700px">
+    <p class="tag reveal">Get in Touch</p>
+    <h2 class="sec-title reveal">Reservations &amp; Orders</h2>
+    <form class="reveal" action="https://formspree.io/f/YOUR_ID" method="POST">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" rows="4" placeholder="Your message or reservation request" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2027 Brew &amp; Bloom Café. All rights reserved. · Instagram · TikTok · Facebook</footer>
+
+<a class="wa" href="https://wa.me/254700000000?text=Hello%20I%20would%20like%20to%20order" aria-label="Chat on WhatsApp">💬</a>
+
+<script>
+const burger=document.getElementById('burger'), menu=document.getElementById('menu');
+burger.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
